@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: evidence-whitespace
+        name: Check staged evidence whitespace
+        language: system
+        entry: git diff --cached --check
+        pass_filenames: false
+        always_run: true
+      - id: evidence-checksum
+        name: Verify evidence archive checksum
+        language: system
+        entry: sha256sum -c SHA256SUMS
+        pass_filenames: false
+        always_run: true
