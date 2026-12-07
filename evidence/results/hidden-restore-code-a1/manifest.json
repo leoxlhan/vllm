@@ -1,0 +1,29 @@
+{
+  "source": "<EXPERIMENT_ROOT>/code",
+  "source_head": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+  "source_status": "M tests/v1/worker/test_gpu_pcp_manager.py\n M vllm/v1/worker/gpu/pcp_manager.py",
+  "manager_sha256": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+  "script_sha256": "f4234399f9d0c2d7be165fa4b123fcb0863c0f6394213af3ca2cd7294177b7c7",
+  "argv": [
+    "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+    "--world-size",
+    "4",
+    "--output",
+    "<EXPERIMENT_ROOT>/results/hidden-restore-code-a1",
+    "--execute"
+  ],
+  "world_size": 4,
+  "query_lens": [
+    1,
+    4
+  ],
+  "batch_sequence": [
+    1,
+    4,
+    1
+  ],
+  "graphs_per_rank": 6,
+  "changed_input_replays_per_rank": 12,
+  "execute": true,
+  "scope": "real PCP restore ownership, no model/attention/MoE execution"
+}

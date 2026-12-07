@@ -1,0 +1,18 @@
+{
+  "recorded_after_completion": true,
+  "records": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "validation/quality_client.py",
+        "--suite",
+        "trigger",
+        "--output",
+        "results/eval-base-full-a1/trigger"
+      ],
+      "exit_code": 1,
+      "summary": "results/eval-base-full-a1/trigger/summary.json"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- <EXPERIMENT_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+CPUs: cpu_count 384, usable 384, cgroup quota None, torch threads 192
+rootdir: <EXPERIMENT_ROOT>/baseline
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 101 items / 95 deselected / 6 selected
+
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[NONE-1] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[NONE-4] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[PIECEWISE-1] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[PIECEWISE-4] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-1] FAILED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-4] FAILED
+
+=================================== FAILURES ===================================
+______ test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-1] ______
+
+cg_mode = <CUDAGraphMode.FULL: 2>, query_len = 1
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU kernels")
+    @pytest.mark.parametrize("query_len", [1, 4])
+    @pytest.mark.parametrize(
+        "cg_mode", [CUDAGraphMode.NONE, CUDAGraphMode.PIECEWISE, CUDAGraphMode.FULL]
+    )
+    def test_idle_full_decode_has_valid_query_without_duplicate_kv(cg_mode, query_len):
+        device = torch.device("cuda:0")
+        pcp_size, capacity = 4, 16
+        for rank in range(pcp_size):
+            tables = BlockTables(
+                [16], pcp_size, capacity, [1], device, cp_size=pcp_size, cp_rank=rank
+            )
+            for req in range(pcp_size):
+                tables.append_block_ids(req, ([req + 1],), overwrite=True)
+            tables.apply_staged_writes()
+            manager = PCPManager(
+                pcp_size,
+                rank,
+                device,
+                shard_decode_requests=True,
+                max_num_reqs=pcp_size,
+                max_num_tokens=capacity,
+                block_tables=tables,
+                moe_gathers_tokens=True,
+            )
+            buffers = InputBuffers(pcp_size, capacity, device)
+            # Keep the same buffers while ranks gain, then lose, their own request.
+            for step, num_reqs in enumerate((1, pcp_size, 1)):
+                global_batch = _make_global_decode_batch(
+                    [16 + step * 8 + req * 8 for req in range(num_reqs)],
+                    buffers,
+                    device,
+                    query_len,
+                )
+                global_batch.input_ids.copy_(
+                    torch.arange(global_batch.num_tokens, device=device) + 100 * step
+                )
+                local = manager.partition_batch(
+                    global_batch,
+                    BatchExecutionDescriptor(
+                        cg_mode=cg_mode,
+                        num_tokens=2 * query_len,
+                        num_reqs=2 if cg_mode == CUDAGraphMode.FULL else None,
+                        uniform_token_count=query_len,
+                    ),
+                )
+                expected_tokens = (
+                    query_len if rank < num_reqs or cg_mode == CUDAGraphMode.FULL else 0
+                )
+                assert local.num_tokens == expected_tokens
+                assert local.num_scheduled_tokens.tolist() == [expected_tokens]
+                assert local.query_start_loc.tolist() == [0] + [expected_tokens] * (
+                    local.num_reqs_after_padding
+                )
+                if expected_tokens:
+                    req = rank if rank < num_reqs else 0
+                    source = slice(req * query_len, (req + 1) * query_len)
+                    assert local.idx_mapping_np.tolist() == [req]
+                    torch.testing.assert_close(
+                        local.input_ids[:query_len], global_batch.input_ids[source]
+                    )
+                    torch.testing.assert_close(
+                        local.positions[:query_len], global_batch.positions[source]
+                    )
+                    assert local.seq_lens[0].item() == 16 + step * 8 + req * 8 + query_len
+                else:
+                    assert not local.seq_lens.any()
+                masks = local.is_padding.view(pcp_size, -1)
+                for owner in range(pcp_size):
+                    valid = (
+                        query_len
+                        if owner < num_reqs or cg_mode == CUDAGraphMode.FULL
+                        else 0
+                    )
+>                   assert not masks[owner, :valid].any()
+E                   AssertionError: assert not tensor(True, device='cuda:0')
+E                    +  where tensor(True, device='cuda:0') = <built-in method any of Tensor object at 0x7fb4341490d0>()
+E                    +    where <built-in method any of Tensor object at 0x7fb4341490d0> = tensor([True], device='cuda:0').any
+
+tests/v1/worker/test_gpu_pcp_manager.py:804: AssertionError
+______ test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-4] ______
+
+cg_mode = <CUDAGraphMode.FULL: 2>, query_len = 4
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU kernels")
+    @pytest.mark.parametrize("query_len", [1, 4])
+    @pytest.mark.parametrize(
+        "cg_mode", [CUDAGraphMode.NONE, CUDAGraphMode.PIECEWISE, CUDAGraphMode.FULL]
+    )
+    def test_idle_full_decode_has_valid_query_without_duplicate_kv(cg_mode, query_len):
+        device = torch.device("cuda:0")
+        pcp_size, capacity = 4, 16
+        for rank in range(pcp_size):
+            tables = BlockTables(
+                [16], pcp_size, capacity, [1], device, cp_size=pcp_size, cp_rank=rank
+            )
+            for req in range(pcp_size):
+                tables.append_block_ids(req, ([req + 1],), overwrite=True)
+            tables.apply_staged_writes()
+            manager = PCPManager(
+                pcp_size,
+                rank,
+                device,
+                shard_decode_requests=True,
+                max_num_reqs=pcp_size,
+                max_num_tokens=capacity,
+                block_tables=tables,
+                moe_gathers_tokens=True,
+            )
+            buffers = InputBuffers(pcp_size, capacity, device)
+            # Keep the same buffers while ranks gain, then lose, their own request.
+            for step, num_reqs in enumerate((1, pcp_size, 1)):
+                global_batch = _make_global_decode_batch(
+                    [16 + step * 8 + req * 8 for req in range(num_reqs)],
+                    buffers,
+                    device,
+                    query_len,
+                )
+                global_batch.input_ids.copy_(
+                    torch.arange(global_batch.num_tokens, device=device) + 100 * step
+                )
+                local = manager.partition_batch(
+                    global_batch,
+                    BatchExecutionDescriptor(
+                        cg_mode=cg_mode,
+                        num_tokens=2 * query_len,
+                        num_reqs=2 if cg_mode == CUDAGraphMode.FULL else None,
+                        uniform_token_count=query_len,
+                    ),
+                )
+                expected_tokens = (
+                    query_len if rank < num_reqs or cg_mode == CUDAGraphMode.FULL else 0
+                )
+                assert local.num_tokens == expected_tokens
+                assert local.num_scheduled_tokens.tolist() == [expected_tokens]
+                assert local.query_start_loc.tolist() == [0] + [expected_tokens] * (
+                    local.num_reqs_after_padding
+                )
+                if expected_tokens:
+                    req = rank if rank < num_reqs else 0
+                    source = slice(req * query_len, (req + 1) * query_len)
+                    assert local.idx_mapping_np.tolist() == [req]
+                    torch.testing.assert_close(
+                        local.input_ids[:query_len], global_batch.input_ids[source]
+                    )
+                    torch.testing.assert_close(
+                        local.positions[:query_len], global_batch.positions[source]
+                    )
+                    assert local.seq_lens[0].item() == 16 + step * 8 + req * 8 + query_len
+                else:
+                    assert not local.seq_lens.any()
+                masks = local.is_padding.view(pcp_size, -1)
+                for owner in range(pcp_size):
+                    valid = (
+                        query_len
+                        if owner < num_reqs or cg_mode == CUDAGraphMode.FULL
+                        else 0
+                    )
+>                   assert not masks[owner, :valid].any()
+E                   AssertionError: assert not tensor(True, device='cuda:0')
+E                    +  where tensor(True, device='cuda:0') = <built-in method any of Tensor object at 0x7fb434122850>()
+E                    +    where <built-in method any of Tensor object at 0x7fb434122850> = tensor([True, True, True, True], device='cuda:0').any
+
+tests/v1/worker/test_gpu_pcp_manager.py:804: AssertionError
+=========================== short test summary info ============================
+FAILED tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-1]
+FAILED tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-4]
+================== 2 failed, 4 passed, 95 deselected in 5.22s ==================

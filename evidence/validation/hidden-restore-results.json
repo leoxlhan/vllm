@@ -1,0 +1,165 @@
+{
+  "baseline": {
+    "manifest": {
+      "source": "<EXPERIMENT_ROOT>/baseline",
+      "source_head": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "source_status": "M tests/v1/worker/test_gpu_pcp_manager.py",
+      "manager_sha256": "2847fe8c4a6cf25a5e81122ae6c502a83ca7c75e12cdedf2318d744277e57398",
+      "script_sha256": "f4234399f9d0c2d7be165fa4b123fcb0863c0f6394213af3ca2cd7294177b7c7",
+      "argv": [
+        "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+        "--world-size",
+        "4",
+        "--output",
+        "<EXPERIMENT_ROOT>/results/hidden-restore-baseline-a1",
+        "--execute"
+      ],
+      "world_size": 4,
+      "query_lens": [
+        1,
+        4
+      ],
+      "batch_sequence": [
+        1,
+        4,
+        1
+      ],
+      "graphs_per_rank": 6,
+      "changed_input_replays_per_rank": 12,
+      "execute": true,
+      "scope": "real PCP restore ownership, no model/attention/MoE execution"
+    },
+    "exit": {
+      "argv": [
+        "<EXPERIMENT_ROOT>/run",
+        "baseline",
+        "<EXPERIMENT_ROOT>/.venv/bin/python",
+        "-B",
+        "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+        "--world-size",
+        "4",
+        "--output",
+        "<EXPERIMENT_ROOT>/results/hidden-restore-baseline-a1",
+        "--execute"
+      ],
+      "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+      "started_unix": 1796613814.903829,
+      "returncode": 1,
+      "ended_unix": 1796613834.4455523
+    },
+    "summary_status": "failed",
+    "case_counts": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    },
+    "changed_replay_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "manager_sha_after": "2847fe8c4a6cf25a5e81122ae6c502a83ca7c75e12cdedf2318d744277e57398",
+    "observed_local_tokens": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "code": {
+    "manifest": {
+      "source": "<EXPERIMENT_ROOT>/code",
+      "source_head": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "source_status": "M tests/v1/worker/test_gpu_pcp_manager.py\n M vllm/v1/worker/gpu/pcp_manager.py",
+      "manager_sha256": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+      "script_sha256": "f4234399f9d0c2d7be165fa4b123fcb0863c0f6394213af3ca2cd7294177b7c7",
+      "argv": [
+        "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+        "--world-size",
+        "4",
+        "--output",
+        "<EXPERIMENT_ROOT>/results/hidden-restore-code-a1",
+        "--execute"
+      ],
+      "world_size": 4,
+      "query_lens": [
+        1,
+        4
+      ],
+      "batch_sequence": [
+        1,
+        4,
+        1
+      ],
+      "graphs_per_rank": 6,
+      "changed_input_replays_per_rank": 12,
+      "execute": true,
+      "scope": "real PCP restore ownership, no model/attention/MoE execution"
+    },
+    "exit": {
+      "argv": [
+        "<EXPERIMENT_ROOT>/run",
+        "code",
+        "<EXPERIMENT_ROOT>/.venv/bin/python",
+        "-B",
+        "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+        "--world-size",
+        "4",
+        "--output",
+        "<EXPERIMENT_ROOT>/results/hidden-restore-code-a1",
+        "--execute"
+      ],
+      "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+      "started_unix": 1796613873.401764,
+      "baseline_pids_exited": [
+        1046334,
+        1046335,
+        1046336,
+        1046333
+      ],
+      "returncode": 0,
+      "ended_unix": 1796613892.4863944
+    },
+    "summary_status": "passed",
+    "case_counts": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "changed_replay_counts": {
+      "0": 12,
+      "1": 12,
+      "2": 12,
+      "3": 12
+    },
+    "manager_sha_after": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce"
+  },
+  "limitations": [
+    "Baseline fails first q=1/B=1 input contract; q=4 and graphs were not run on baseline.",
+    "One CUDA graph per batch layout, then same-shape changed-input replay; not one graph across B1/B4/B1.",
+    "No model, attention, KV write kernel, MTP or FP8 execution; no performance claim."
+  ],
+  "script_sha256": "f4234399f9d0c2d7be165fa4b123fcb0863c0f6394213af3ca2cd7294177b7c7",
+  "release_evidence": "validation/hidden-restore-release.json",
+  "evidence_sha256": {
+    "results/hidden-restore-baseline-a1/manifest.json": "e31842beb0591307bf6e43f98c6d4f2e3d4eea4eb955616b36d3dfecf34bf78f",
+    "results/hidden-restore-baseline-a1/rank-0.jsonl": "eabf4ef13635c13f475038f205bc3a5e5a60fbe092310b7b9352b21e713e9ad8",
+    "results/hidden-restore-baseline-a1/rank-1.jsonl": "1756d0761aeabf341d05d22699caa1bc8ddbb4028050abba335d5544b8d4bf12",
+    "results/hidden-restore-baseline-a1/rank-2.jsonl": "c871a0f121f429aae5dbff49b8cd5585b47f5945d1a23f989cb2d07a3d509242",
+    "results/hidden-restore-baseline-a1/rank-3.jsonl": "282136ba0237d494f0c5d9c5aacb41e6f77963d1d660108711e222928a1370a7",
+    "results/hidden-restore-baseline-a1/summary.json": "b5697e1203db354848bfde5b8d1840dd5d35ea35e67d613c93d167b775b03418",
+    "results/hidden-restore-code-a1/manifest.json": "7bf2451e70d0132f75af930227a191d1c9115f9d5816b7a3efbb9fae6fa2a242",
+    "results/hidden-restore-code-a1/rank-0-result.json": "e3649dc7f57a5cde60f8f862dbdcac5cfecd4c7a4d653858c6d1c6ddd79b5128",
+    "results/hidden-restore-code-a1/rank-0.jsonl": "c056a9e2043843630b753f2b5e65c2deae5c5959eb9ebf63d7946ab66428fa5c",
+    "results/hidden-restore-code-a1/rank-1-result.json": "58b7ccee46391d3a63ddd6ab3e4f121d83eac323958f930689c0bc7c89fcc098",
+    "results/hidden-restore-code-a1/rank-1.jsonl": "c9ad511ea7614e4d89ee1e24f9f08980dfa8c77801e4b64aa55e7f59ed11cf5b",
+    "results/hidden-restore-code-a1/rank-2-result.json": "fd6c8cee61e79607c26fdb9d63f900662e58dbef75881e348958f343ab066179",
+    "results/hidden-restore-code-a1/rank-2.jsonl": "e52717d92f91bb2d641064391fcf9ccde9b3d1faaaeedab0daa24c1d87ca2ded",
+    "results/hidden-restore-code-a1/rank-3-result.json": "f681946d222273704d20fe55aaafd4541aad0e77f36d9ded618c4179be61d0da",
+    "results/hidden-restore-code-a1/rank-3.jsonl": "e153af85946aabee35e5eda8ae3f9e458bf7205fbc17f04f17af57c90d4cbea2",
+    "results/hidden-restore-code-a1/summary.json": "786e2944f34b3604d8c3edc394d460d695e899231b0fec67096119a27b31d411"
+  }
+}

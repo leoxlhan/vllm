@@ -1,0 +1,17 @@
+{
+  "count": 128,
+  "expected": 128,
+  "correct": 126,
+  "accuracy": 0.984375,
+  "anomalies": {},
+  "blocking": 0,
+  "answer_from_reasoning": 0,
+  "by_mode": {
+    "gsm8k": {
+      "count": 128,
+      "correct": 126
+    }
+  },
+  "passed": true,
+  "scope": "bounded correctness diagnostic; not full GSM8K or a new-main paired accuracy estimate"
+}

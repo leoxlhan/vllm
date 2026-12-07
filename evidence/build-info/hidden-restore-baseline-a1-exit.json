@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "<EXPERIMENT_ROOT>/run",
+    "baseline",
+    "<EXPERIMENT_ROOT>/.venv/bin/python",
+    "-B",
+    "<EXPERIMENT_ROOT>/validation/check-hidden-restore.py",
+    "--world-size",
+    "4",
+    "--output",
+    "<EXPERIMENT_ROOT>/results/hidden-restore-baseline-a1",
+    "--execute"
+  ],
+  "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+  "started_unix": 1796613814.903829,
+  "returncode": 1,
+  "ended_unix": 1796613834.4455523
+}

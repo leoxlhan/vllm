@@ -1,0 +1,78 @@
+{
+  "label": "eval-base-full-a1",
+  "classification": "backend_assertion_then_operator_interrupted_client",
+  "backend_failure": "DeepGEMM csrc/apis/attention.hpp:278 schedule metadata size host assertion",
+  "not_claimed": [
+    "natural timeout",
+    "spontaneous HTTP500",
+    "isolated native-kernel probe",
+    "IMA",
+    "NCCL deadlock"
+  ],
+  "graceful_stop_deadlines_seconds": [
+    120,
+    30
+  ],
+  "forced_stop": {
+    "signal": "SIGKILL",
+    "signal_provenance": "Final operator adjudication explicitly records SIGKILL; forced-stop raw records target identities without a separate signal-name field",
+    "target_count": 2,
+    "scope": "Only previously captured temporary API server and resource-tracker processes; no production process targeted"
+  },
+  "remaining_owned_processes": 0,
+  "client_exit_code": 1,
+  "client_exit_provenance": "root collected the completed client process",
+  "client_quality_summary": {
+    "count": 1,
+    "expected": 1,
+    "correct": 0,
+    "accuracy": 0.0,
+    "anomalies": {
+      "request_or_response_error": 1
+    },
+    "blocking": 1,
+    "answer_from_reasoning": 0,
+    "by_mode": {
+      "gsm8k": {
+        "count": 1,
+        "correct": 0
+      }
+    },
+    "passed": false,
+    "scope": "bounded correctness diagnostic; not full GSM8K or a new-main paired accuracy estimate"
+  },
+  "timing_note": "The client had not returned after the backend assertion. Its final transport error followed operator shutdown and must not be called a natural timeout.",
+  "source_records": [
+    {
+      "path": "results/eval-base-full-a1/adjudication.json",
+      "sha256": "c39bc3ecacf8ce4825b358ed6d7922130a69c9ca1fbdb789ddd6adb31aeb878a",
+      "bytes": 1001
+    },
+    {
+      "path": "results/eval-base-full-a1/forced-stop.json",
+      "sha256": "103ac9a1383988c15a0ad02eb8c8b299e3c8d2a6aa121fe57481773019bde476",
+      "bytes": 4621
+    },
+    {
+      "path": "results/eval-base-full-a1/stopped.json",
+      "sha256": "e004d5a31fae429b924629a3140b0b143223b0ba409fccf5c22559728ce6fa6b",
+      "bytes": 94
+    },
+    {
+      "path": "results/eval-base-full-a1/trigger/summary.json",
+      "sha256": "ca8e1e85afc14b31fe7187a32d06f21ccab4c0fa1aae295b6edd6967aa70f5e2",
+      "bytes": 370
+    },
+    {
+      "path": "results/eval-base-full-a1/trigger/responses.jsonl",
+      "sha256": "d7a0e9ba286162eb911d620155a2951bf39e003a55ffdc814d60a65e4d328e55",
+      "bytes": 2634
+    }
+  ],
+  "client_outcome": {
+    "error": "RemoteDisconnected('Remote end closed connection without response')",
+    "seconds": 479.9335638731718,
+    "exit_code": 1,
+    "classification": "operator-interrupted after backend assertion; not spontaneous HTTP500 or natural timeout"
+  }
+}

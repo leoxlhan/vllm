@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- <EXPERIMENT_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+CPUs: cpu_count 384, usable 384, cgroup quota None, torch threads 192
+rootdir: <EXPERIMENT_ROOT>/code
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 101 items / 95 deselected / 6 selected
+
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[NONE-1] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[NONE-4] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[PIECEWISE-1] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[PIECEWISE-4] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-1] PASSED
+tests/v1/worker/test_gpu_pcp_manager.py::test_idle_full_decode_has_valid_query_without_duplicate_kv[FULL-4] PASSED
+
+======================= 6 passed, 95 deselected in 4.27s =======================

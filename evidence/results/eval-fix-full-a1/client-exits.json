@@ -1,0 +1,44 @@
+{
+  "recorded_after_completion": true,
+  "records": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "validation/quality_client.py",
+        "--suite",
+        "trigger",
+        "--output",
+        "results/eval-fix-full-a1/trigger"
+      ],
+      "exit_code": 0,
+      "summary": "results/eval-fix-full-a1/trigger/summary.json"
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "validation/quality_client.py",
+        "--suite",
+        "transition",
+        "--output",
+        "results/eval-fix-full-a1/transition"
+      ],
+      "exit_code": 0,
+      "summary": "results/eval-fix-full-a1/transition/summary.json"
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "validation/quality_client.py",
+        "--suite",
+        "gsm128",
+        "--output",
+        "results/eval-fix-full-a1/gsm128"
+      ],
+      "exit_code": 0,
+      "summary": "results/eval-fix-full-a1/gsm128/summary.json"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "backend_assertion_observed",
+  "source": "8a2b2f0 + common 01 and 05; no idle-query patch",
+  "request": "Frozen GSM8K index 0, single request",
+  "observed_error": "RuntimeError: Assertion error (csrc/apis/attention.hpp:278): _schedule_meta_size == num_sms / num_kv_multicast + 1 and _meta_info_size == 2",
+  "action": "Operator stopped the temporary server after the backend assertion. Graceful stop exceeded 120+30 seconds; only the two remaining captured API/resource-tracker processes received SIGKILL. All captured processes have exited.",
+  "scope": "Normal end-to-end serving attempt. Not an isolated native-kernel fault probe or a demonstrated NCCL deadlock.",
+  "client_outcome": {
+    "error": "RemoteDisconnected('Remote end closed connection without response')",
+    "seconds": 479.9335638731718,
+    "exit_code": 1,
+    "classification": "operator-interrupted after backend assertion; not spontaneous HTTP500 or natural timeout"
+  },
+  "temporary_service_stopped": true
+}

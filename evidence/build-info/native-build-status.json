@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "started_at_unix": 1796559856.2175996,
+  "cuda_visible_devices": "",
+  "max_jobs": 16,
+  "source_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+  "deepgemm_pin": "e9ba7349966c8fb96d89a2d3475d36d7b62feb7c",
+  "returncode": 0,
+  "elapsed_seconds": 1948.9328169822693
+}

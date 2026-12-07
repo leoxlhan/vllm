@@ -1,0 +1,10 @@
+{
+  "dependency-check": {
+    "returncode": 1,
+    "log": "<EXPERIMENT_ROOT>/build-info/dependency-check.log"
+  },
+  "observed-packages": {
+    "returncode": 0,
+    "log": "<EXPERIMENT_ROOT>/build-info/observed-packages.log"
+  }
+}

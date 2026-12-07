@@ -1,0 +1,96 @@
+diff --git a/vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py b/vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py
+index b635ab1de3f8..43db3e9707cf 100644
+--- a/vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py
++++ b/vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ from collections.abc import Callable
+ from dataclasses import dataclass, replace
++from typing import TYPE_CHECKING
+ 
+ import torch
+ 
+@@ -18,6 +19,9 @@
+ from vllm.v1.worker.gpu.model_states.interface import ModelState
+ from vllm.v1.worker.utils import AttentionGroup
+ 
++if TYPE_CHECKING:
++    from vllm.v1.worker.gpu.pcp_manager import PCPManager
++
+ 
+ @dataclass(frozen=True)
+ class SpeculatorBatchDescriptor(BatchExecutionDescriptor):
+@@ -57,6 +61,7 @@ def capture(
+         progress_bar_desc: str = "Capturing CUDA graphs",
+         specialize_spec_tokens: bool = False,
+         slot_mappings_buffer: torch.Tensor | None = None,
++        pcp_manager: "PCPManager | None" = None,
+     ) -> None:
+         if specialize_spec_tokens:
+             speculative_config = self.vllm_config.speculative_config
+@@ -97,6 +102,7 @@ def create_forward_fn(
+                 full_cudagraph=desc.cg_mode == CUDAGraphMode.FULL,
+                 max_query_len=desc.max_query_len or desc.uniform_token_count,
+                 slot_mappings_buffer=slot_mappings_buffer,
++                pcp_manager=pcp_manager,
+             )
+ 
+             forward_kwargs = {}
+diff --git a/vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py b/vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py
+index d5b8312b5d86..8faac6676344 100644
+--- a/vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py
++++ b/vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py
+@@ -136,6 +136,7 @@ def capture(self) -> None:
+             self.kv_cache_config,
+             progress_bar_desc="Capturing prefill CUDA graphs",
+             slot_mappings_buffer=self._prefill_capture_slot_mappings(),
++            pcp_manager=self.pcp_manager,
+         )
+         self.on_prefill_end(self.max_num_reqs)
+ 
+diff --git a/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py b/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py
+index 0035ae3e476b..b2e1c51ec152 100644
+--- a/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py
++++ b/vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py
+@@ -40,10 +40,15 @@ def __init__(self, vllm_config: VllmConfig, device: torch.device):
+         self.inputs_embeds: torch.Tensor | None = None
+ 
+     def init_cudagraph_manager(self, cudagraph_mode: CUDAGraphMode) -> None:
++        # Under PCP, draft prefill all-gathers rank-local hidden states, whose
++        # partition changes every step; keep it out of FULL graphs.
++        prefill_cudagraph_mode = cudagraph_mode
++        if self.vllm_config.parallel_config.prefill_context_parallel_size > 1:
++            prefill_cudagraph_mode = cudagraph_mode.mixed_mode()
+         self.prefill_cudagraph_manager = SpeculatorCudaGraphManager(
+             self.vllm_config,
+             self.device,
+-            cudagraph_mode,
++            prefill_cudagraph_mode,
+             self.vllm_config.get_decode_cudagraph_query_lens(
+                 self.num_speculative_steps + 1
+             ),
+@@ -278,12 +283,15 @@ def _run_model(
+         num_tokens_across_dp: torch.Tensor | None,
+         cudagraph_runtime_mode: CUDAGraphMode = CUDAGraphMode.NONE,
+         mm_inputs: tuple[list[torch.Tensor], torch.Tensor] | None = None,
++        draft_prefill: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         input_buffers: InputBatch | InputBuffers = self.input_buffers
+         is_padding = None
+         if self.pcp_manager is not None:
++            # Draft prefill reads the PCP buffers in both capture and replay.
+             input_buffers, is_padding = self.pcp_manager.get_draft_input_buffers(
+-                self.input_buffers, num_tokens
++                self.pcp_manager.input_buffers if draft_prefill else self.input_buffers,
++                num_tokens,
+             )
+         batch_descriptor = BatchDescriptor(num_tokens=num_tokens)
+         with set_forward_context(
+@@ -362,6 +370,7 @@ def _prefill(
+             num_tokens_across_dp=num_tokens_across_dp,
+             cudagraph_runtime_mode=cudagraph_runtime_mode,
+             mm_inputs=mm_inputs,
++            draft_prefill=True,
+         )
+         if self.pcp_manager is not None:
+             last_hidden_states, hidden_states = self.pcp_manager.restore_draft_prefill(

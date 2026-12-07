@@ -1,0 +1,64 @@
+{
+  "parent": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+  "publication_commit": "fda2a54efd6d1c35aa6b38ae4791245422cfa278",
+  "patch_sha256": "e84a4ac7a95e388b29182600c39cc00d883f560600ada5e54d76073e42adb9a3",
+  "file_hashes_by_commit": {
+    "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1": {
+      "vllm/v1/worker/gpu/pcp_manager.py": "2847fe8c4a6cf25a5e81122ae6c502a83ca7c75e12cdedf2318d744277e57398",
+      "tests/v1/worker/test_gpu_pcp_manager.py": "87ce99a9df33d140b48c5c7167e0cc4d6cbd0bbc67bd6290b4d0891e1ddfc925"
+    },
+    "fda2a54efd6d1c35aa6b38ae4791245422cfa278": {
+      "vllm/v1/worker/gpu/pcp_manager.py": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+      "tests/v1/worker/test_gpu_pcp_manager.py": "9400c80c3f790c5ed3b150a8f3938331c344ce00389b4171ce037f053fb48458"
+    }
+  },
+  "recorded_tests": [
+    {
+      "file": "validation/unit-a1/baseline-idle-cases/command.json",
+      "sha256": "377c106bc3bd97773de9d271b283738ef3693ac5d98efd11e121f8b6442df047",
+      "recorded_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "recorded_file_hashes": {
+        "vllm/v1/worker/gpu/pcp_manager.py": "2847fe8c4a6cf25a5e81122ae6c502a83ca7c75e12cdedf2318d744277e57398",
+        "tests/v1/worker/test_gpu_pcp_manager.py": "9400c80c3f790c5ed3b150a8f3938331c344ce00389b4171ce037f053fb48458"
+      },
+      "mapping": "original recorded commit retained; candidate product/test bytes equal publication commit, baseline product bytes equal parent"
+    },
+    {
+      "file": "validation/unit-a1/code-idle-cases/command.json",
+      "sha256": "e458adbf428679e93c0ef967ff892474a51d5573b114af9fb7d258feaa0a4764",
+      "recorded_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "recorded_file_hashes": {
+        "vllm/v1/worker/gpu/pcp_manager.py": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+        "tests/v1/worker/test_gpu_pcp_manager.py": "9400c80c3f790c5ed3b150a8f3938331c344ce00389b4171ce037f053fb48458"
+      },
+      "mapping": "original recorded commit retained; candidate product/test bytes equal publication commit, baseline product bytes equal parent"
+    },
+    {
+      "file": "validation/unit-a1/code-all-manager/command.json",
+      "sha256": "86a84c33a071775215a0793d72e02054542aabe81c15c6688dea056c93157db5",
+      "recorded_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "recorded_file_hashes": {
+        "vllm/v1/worker/gpu/pcp_manager.py": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+        "tests/v1/worker/test_gpu_pcp_manager.py": "9400c80c3f790c5ed3b150a8f3938331c344ce00389b4171ce037f053fb48458"
+      },
+      "mapping": "original recorded commit retained; candidate product/test bytes equal publication commit, baseline product bytes equal parent"
+    },
+    {
+      "file": "results/hidden-restore-baseline-a1/manifest.json",
+      "sha256": "e31842beb0591307bf6e43f98c6d4f2e3d4eea4eb955616b36d3dfecf34bf78f",
+      "recorded_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "recorded_manager_sha256": "2847fe8c4a6cf25a5e81122ae6c502a83ca7c75e12cdedf2318d744277e57398",
+      "recorded_status": "M tests/v1/worker/test_gpu_pcp_manager.py",
+      "mapping": "recorded source was tested before publication commit; manager content hash establishes identity"
+    },
+    {
+      "file": "results/hidden-restore-code-a1/manifest.json",
+      "sha256": "7bf2451e70d0132f75af930227a191d1c9115f9d5816b7a3efbb9fae6fa2a242",
+      "recorded_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "recorded_manager_sha256": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+      "recorded_status": "M tests/v1/worker/test_gpu_pcp_manager.py\n M vllm/v1/worker/gpu/pcp_manager.py",
+      "mapping": "recorded source was tested before publication commit; manager content hash establishes identity"
+    }
+  ],
+  "warning": "No original test manifest HEAD has been rewritten. Evaluation uses common historical 01/05 compatibility patches on both sides, not clean main vs PR alone."
+}

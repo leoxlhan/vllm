@@ -1,0 +1,15 @@
+{
+  "selection": "first 128 GSM8K test items, indices 0..127, frozen before requests",
+  "original_requests_sha256": "6f21ccdfb1362bdd47b6bea1818b0d9a56a1ed6194acd9f8bf629989f191f646",
+  "requests_sha256": "996c9a81c85be12d20d6fb6b52c5aa6837b90c325e7c1b906a7318fd15ad1cb4",
+  "original_scorer_sha256": "1795a470952176d625d2d2104b572042a5863dad2afe56625cebf129292da3cc",
+  "scorer_sha256": "d1336d745aa4d98b843ab2e00523c67b4bda5e3f40cf46048dcc37d698a4b887",
+  "request_change": "served model alias only; prompts, targets and sampling unchanged",
+  "scorer_change": "verbatim selected functions/constants, unused orchestration omitted",
+  "diagnostic_gate": {
+    "minimum_correct": 120,
+    "count": 128,
+    "blocking": 0
+  },
+  "scope": "bounded correctness diagnostic; not full GSM8K or a new-main paired accuracy estimate"
+}

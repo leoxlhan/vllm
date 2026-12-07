@@ -1,0 +1,4 @@
+Using Python 3.14.10 environment at: <EXPERIMENT_ROOT>/.venv
+Checked 281 packages in 47ms
+Found 1 incompatibility
+The package `torch` requires `nvidia-nccl-cu13==2.30.7 ; sys_platform == 'linux'`, but `2.31.2` is installed

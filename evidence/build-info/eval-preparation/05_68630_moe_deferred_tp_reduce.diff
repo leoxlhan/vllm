@@ -1,0 +1,41 @@
+--- a/vllm/model_executor/layers/fused_moe/layer.py
++++ b/vllm/model_executor/layers/fused_moe/layer.py
+@@ -67,6 +67,24 @@
+     logger.debug("FusedMoEParallelConfig = %s", str(moe_parallel_config))
+ 
+     return moe_parallel_config
++
++
++def resolve_skip_final_all_reduce(
++    reduce_results: bool,
++    moe_parallel_config: FusedMoEParallelConfig,
++    zero_expert_type=None,
++) -> bool:
++    """Leave the TP sum to the caller when its MoE output remains partial."""
++    # Non-SP naive AgRs combines PCP/DP contributions; its TP sum is deferred.
++    return (
++        not reduce_results
++        and (
++            not moe_parallel_config.use_all2all_kernels
++            or moe_parallel_config.use_ag_rs_all2all_kernels
++        )
++        and not moe_parallel_config.is_sequence_parallel
++        and zero_expert_type is None
++    )
+ 
+ 
+ def determine_expert_counts(
+@@ -238,11 +256,8 @@
+     )
+ 
+     # Resolve the deferred all-reduce request against the parallel config.
+-    skip_final_all_reduce = (
+-        not reduce_results
+-        and not moe_parallel_config.use_all2all_kernels
+-        and not moe_parallel_config.is_sequence_parallel
+-        and zero_expert_type is None
++    skip_final_all_reduce = resolve_skip_final_all_reduce(
++        reduce_results, moe_parallel_config, zero_expert_type
+     )
+ 
+     global_num_experts, logical_num_experts, num_fused_shared_experts = (

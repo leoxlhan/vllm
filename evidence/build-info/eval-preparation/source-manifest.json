@@ -1,0 +1,84 @@
+{
+  "prepared_at_utc": "2026-12-07T03:25:54.228255+00:00",
+  "base_commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+  "scope": "Local evaluation only; no commits, dependency checkout or GPU calls",
+  "common_patches": [
+    {
+      "path": "<EXPERIMENT_ROOT>/build-info/eval-preparation/01_62998_current_source.diff",
+      "origin": "<PRIVATE_PATH>",
+      "sha256": "00ce3df24ec41d8065bb27898dbc62f3052214a14ae560d37e26d23301199af1"
+    },
+    {
+      "path": "<EXPERIMENT_ROOT>/build-info/eval-preparation/05_68630_moe_deferred_tp_reduce.diff",
+      "origin": "<PRIVATE_PATH>",
+      "sha256": "40dd486aebffcd7aaeaef49cc6d0120c7cbc1f7017fa5e108e7301ad36f5e792"
+    }
+  ],
+  "fix_patch": {
+    "path": "<EXPERIMENT_ROOT>/build-info/eval-preparation/04-idle-query-current.diff",
+    "origin": "<EXPERIMENT_ROOT>/code/vllm/v1/worker/gpu/pcp_manager.py",
+    "sha256": "7a7404217eee7fe69b1a810144d35f29c7a480527a6293a0705cbaa5cde9c3c8",
+    "source_file_sha256": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+    "scope": "Current product-only diff; excludes the code tree's tests"
+  },
+  "trees": {
+    "eval-base": {
+      "path": "<EXPERIMENT_ROOT>/eval-base",
+      "head": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "uncommitted": true,
+      "patches": [
+        "00ce3df24ec41d8065bb27898dbc62f3052214a14ae560d37e26d23301199af1",
+        "40dd486aebffcd7aaeaef49cc6d0120c7cbc1f7017fa5e108e7301ad36f5e792"
+      ],
+      "diff": "<EXPERIMENT_ROOT>/build-info/eval-preparation/eval-base.diff",
+      "diff_sha256": "9948144e593acaffae924794fc382db4f80e0bf53cc3991e4e797f4bac84cdc1",
+      "stat": " vllm/model_executor/layers/fused_moe/layer.py      | 25 +++++++++++++++++-----\n .../spec_decode/autoregressive/cudagraph_utils.py  |  6 ++++++\n .../gpu/spec_decode/autoregressive/speculator.py   |  1 +\n .../spec_decode/target_dependent_ar/speculator.py  | 13 +++++++++--\n 4 files changed, 38 insertions(+), 7 deletions(-)\n",
+      "changed_files": [
+        "vllm/model_executor/layers/fused_moe/layer.py",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py",
+        "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py"
+      ],
+      "changed_file_sha256": {
+        "vllm/model_executor/layers/fused_moe/layer.py": "fa4b794c51327405b8d5c17267d993a2c978e87577037f1a12e55737ea99e961",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py": "f852dc189cfc3e6e722a54787ea8f6c154a35e553df450f8600698e8b76daae3",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py": "8e78a55bb28a99f1c489d3d7f5ecdda94da74ee56933a7355ed7bd8baaa73fd7",
+        "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": "9a89e4dbe9f1aba75a456b7ea06a2c372eb2313ef3e47e64fb5ba0ba05e06154"
+      }
+    },
+    "eval-fix": {
+      "path": "<EXPERIMENT_ROOT>/eval-fix",
+      "head": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+      "uncommitted": true,
+      "patches": [
+        "00ce3df24ec41d8065bb27898dbc62f3052214a14ae560d37e26d23301199af1",
+        "40dd486aebffcd7aaeaef49cc6d0120c7cbc1f7017fa5e108e7301ad36f5e792",
+        "7a7404217eee7fe69b1a810144d35f29c7a480527a6293a0705cbaa5cde9c3c8"
+      ],
+      "diff": "<EXPERIMENT_ROOT>/build-info/eval-preparation/eval-fix.diff",
+      "diff_sha256": "5065cc7465110e7f424b2fc39230a9be21d2bd1b4532d2eaf1850ec5165411be",
+      "stat": " vllm/model_executor/layers/fused_moe/layer.py      | 25 +++++++++++++++++-----\n vllm/v1/worker/gpu/pcp_manager.py                  | 23 ++++++++++++++++++++\n .../spec_decode/autoregressive/cudagraph_utils.py  |  6 ++++++\n .../gpu/spec_decode/autoregressive/speculator.py   |  1 +\n .../spec_decode/target_dependent_ar/speculator.py  | 13 +++++++++--\n 5 files changed, 61 insertions(+), 7 deletions(-)\n",
+      "changed_files": [
+        "vllm/model_executor/layers/fused_moe/layer.py",
+        "vllm/v1/worker/gpu/pcp_manager.py",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py",
+        "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py"
+      ],
+      "changed_file_sha256": {
+        "vllm/model_executor/layers/fused_moe/layer.py": "fa4b794c51327405b8d5c17267d993a2c978e87577037f1a12e55737ea99e961",
+        "vllm/v1/worker/gpu/pcp_manager.py": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py": "f852dc189cfc3e6e722a54787ea8f6c154a35e553df450f8600698e8b76daae3",
+        "vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py": "8e78a55bb28a99f1c489d3d7f5ecdda94da74ee56933a7355ed7bd8baaa73fd7",
+        "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": "9a89e4dbe9f1aba75a456b7ea06a2c372eb2313ef3e47e64fb5ba0ba05e06154"
+      }
+    }
+  },
+  "all_tracked_files_compared": 10209,
+  "pair_only_different_files": [
+    "vllm/v1/worker/gpu/pcp_manager.py"
+  ],
+  "protected_baseline_diff_sha256": "9c44afc0d1091f45491a75e24740d5002e843c3347b12b267e86ad0fdfc7a98b",
+  "protected_baseline_note": "Existing red-test copy preserved, never applied to evaluation trees",
+  "native_artifacts": "Pending sync-eval-artifacts.py; same new native build"
+}

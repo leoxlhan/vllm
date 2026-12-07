@@ -1,0 +1,14 @@
+{
+  "suite": "gsm128",
+  "waves": [
+    [
+      128,
+      8
+    ]
+  ],
+  "expected": 128,
+  "minimum_correct": 120,
+  "input_sha256": "996c9a81c85be12d20d6fb6b52c5aa6837b90c325e7c1b906a7318fd15ad1cb4",
+  "request_retries": 0,
+  "scorer_sha256": "d1336d745aa4d98b843ab2e00523c67b4bda5e3f40cf46048dcc37d698a4b887"
+}

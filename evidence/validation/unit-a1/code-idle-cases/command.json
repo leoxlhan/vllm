@@ -1,0 +1,22 @@
+{
+  "command": [
+    "<EXPERIMENT_ROOT>/run",
+    "code",
+    "<EXPERIMENT_ROOT>/.venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-v",
+    "-s",
+    "tests/v1/worker/test_gpu_pcp_manager.py",
+    "-k",
+    "idle_full_decode_has_valid_query_without_duplicate_kv",
+    "--basetemp=<EXPERIMENT_ROOT>/validation/unit-a1/code-idle-cases/tmp"
+  ],
+  "cuda_visible_devices": "7",
+  "commit": "8a2b2f0de14ca4c3f4c8d1ce71ef0493c8d4a3a1",
+  "sources": {
+    "vllm/v1/worker/gpu/pcp_manager.py": "0aba3ba8d500ff14fcf4e96646262035f3a76b56770642563fc6e6b3dd56c4ce",
+    "tests/v1/worker/test_gpu_pcp_manager.py": "9400c80c3f790c5ed3b150a8f3938331c344ce00389b4171ce037f053fb48458"
+  }
+}
